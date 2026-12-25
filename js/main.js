@@ -1,108 +1,100 @@
-(function () {
+/* ==========================================================================
+   Espresso Minimalist — Vanilla JS, Lenis & GSAP ScrollTrigger Interactions
+   ========================================================================== */
+
+(() => {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-  const hasGsap = typeof window.gsap !== 'undefined';
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hasGSAP = typeof window.gsap !== 'undefined';
   const hasScrollTrigger = typeof window.ScrollTrigger !== 'undefined';
+  const hasLenis = typeof window.Lenis !== 'undefined';
 
-  let lenisInstance = null;
+  let lenis = null;
 
-  /* ------------------------------------------------------------------------
-     1. Smooth Scroll (Lenis synchronized with GSAP ScrollTrigger)
-     ------------------------------------------------------------------------ */
+  if (hasGSAP && hasScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  /* --------------------------------------------------------------------------
+     1. Smooth Scroll (Lenis + GSAP ScrollTrigger Sync)
+     -------------------------------------------------------------------------- */
   function initSmoothScroll() {
-    if (!prefersReducedMotion && typeof window.Lenis === 'function') {
-      lenisInstance = new window.Lenis({
+    if (!prefersReducedMotion && hasLenis) {
+      lenis = new window.Lenis({
         duration: 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
-        gestureOrientation: 'vertical',
         smoothWheel: true,
-        touchMultiplier: 1.5,
-        autoRaf: false,
-        anchors: false,
+        touchMultiplier: 1.4,
       });
 
-      if (hasGsap && hasScrollTrigger) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        lenisInstance.on('scroll', window.ScrollTrigger.update);
+      if (hasGSAP && hasScrollTrigger) {
+        lenis.on('scroll', window.ScrollTrigger.update);
         window.gsap.ticker.add((time) => {
-          lenisInstance.raf(time * 1000);
+          lenis.raf(time * 1000);
         });
         window.gsap.ticker.lagSmoothing(0);
       } else {
         const raf = (time) => {
-          lenisInstance.raf(time);
-          window.requestAnimationFrame(raf);
+          lenis.raf(time);
+          requestAnimationFrame(raf);
         };
-        window.requestAnimationFrame(raf);
+        requestAnimationFrame(raf);
       }
-    } else if (hasGsap && hasScrollTrigger) {
-      window.gsap.registerPlugin(window.ScrollTrigger);
     }
 
-    window.addEventListener('load', () => {
-      if (lenisInstance) lenisInstance.resize();
-      if (hasScrollTrigger) window.ScrollTrigger.refresh();
-    });
-
-    // Smooth anchor navigation with reliable native fallback
-    const closeMobileDrawerIfOpen = () => {
-      const toggle = document.querySelector('.nav-toggle');
-      const drawer = document.getElementById('mobile-drawer');
-      if (toggle && drawer && toggle.getAttribute('aria-expanded') === 'true') {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Deschide meniul de navigare');
-        drawer.hidden = true;
-      }
-    };
-
-    const canUseLenis = () => {
-      if (!lenisInstance || lenisInstance.isStopped) return false;
-      lenisInstance.resize();
-      return typeof lenisInstance.limit === 'number' && lenisInstance.limit > 0;
-    };
-
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (event) => {
-        const targetId = anchor.getAttribute('href');
+    // Intercept in-page anchor links for clean offset scrolling
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const targetId = link.getAttribute('href');
         if (!targetId || targetId === '#') return;
-
-        if (targetId === '#top') {
-          event.preventDefault();
-          closeMobileDrawerIfOpen();
-          if (canUseLenis()) {
-            lenisInstance.scrollTo(0, { duration: 1.0 });
-          } else {
-            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-          }
-          return;
-        }
-
-        const target = document.querySelector(targetId);
-        if (!target) return;
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
 
         event.preventDefault();
-        closeMobileDrawerIfOpen();
-        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
-        if (canUseLenis()) {
-          lenisInstance.scrollTo(target, { offset: -72, duration: 1.0 });
+        closeDrawer();
+
+        if (lenis) {
+          lenis.scrollTo(targetEl, { offset: -76 });
         } else {
+          const top = targetEl.getBoundingClientRect().top + window.scrollY - 76;
           window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
      2. Sticky Header & Mobile Drawer
-     ------------------------------------------------------------------------ */
+     -------------------------------------------------------------------------- */
+  const drawer = document.getElementById('mobile-drawer');
+  const menuToggle = document.getElementById('menu-toggle');
+
+  function openDrawer() {
+    if (!drawer || !menuToggle) return;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    if (lenis) lenis.stop();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (!drawer || !menuToggle) return;
+    if (!drawer.classList.contains('is-open')) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    if (!document.getElementById('reservation-modal')?.classList.contains('is-open')) {
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+    }
+  }
+
   function initHeader() {
     const header = document.querySelector('.site-header');
-    const toggle = document.querySelector('.nav-toggle');
-    const drawer = document.getElementById('mobile-drawer');
-
     if (header) {
       const updateHeader = () => {
         header.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -111,374 +103,343 @@
       window.addEventListener('scroll', updateHeader, { passive: true });
     }
 
-    if (!toggle || !drawer) return;
+    if (menuToggle && drawer) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = drawer.classList.contains('is-open');
+        if (isOpen) closeDrawer();
+        else openDrawer();
+      });
 
-    const setOpen = (isOpen) => {
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Închide meniul de navigare' : 'Deschide meniul de navigare'
-      );
-      drawer.hidden = !isOpen;
-    };
-
-    toggle.addEventListener('click', () => {
-      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isExpanded);
-    });
-
-    drawer.querySelectorAll('a, button').forEach((item) => {
-      item.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900 && !drawer.hidden) {
-        setOpen(false);
-      }
-    });
+      drawer.querySelectorAll('[data-close-drawer]').forEach((el) => {
+        el.addEventListener('click', closeDrawer);
+      });
+    }
   }
 
-  /* ------------------------------------------------------------------------
-     3. Magnetic Buttons (fine pointers + non-reduced motion)
-     ------------------------------------------------------------------------ */
+  /* --------------------------------------------------------------------------
+     3. Magnetic Buttons (Fine Pointer Only)
+     -------------------------------------------------------------------------- */
   function initMagneticButtons() {
     if (prefersReducedMotion || !hasFinePointer) return;
 
-    document.querySelectorAll('.js-magnetic').forEach((btn) => {
-      const strength = btn.classList.contains('btn-icon') ? 0.28 : 0.16;
-      const maxOffset = 6;
-
+    const maxOffset = 6;
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
       btn.addEventListener('pointermove', (event) => {
-        if (btn.disabled) return;
         const rect = btn.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) * strength;
-        const y = (event.clientY - rect.top - rect.height / 2) * strength;
-        const clampedX = Math.max(-maxOffset, Math.min(maxOffset, x));
-        const clampedY = Math.max(-maxOffset, Math.min(maxOffset, y));
-        btn.style.setProperty('--mag-x', `${clampedX.toFixed(2)}px`);
-        btn.style.setProperty('--mag-y', `${clampedY.toFixed(2)}px`);
+        const relX = (event.clientX - rect.left) / rect.width - 0.5;
+        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+        const x = relX * maxOffset * 2;
+        const y = relY * maxOffset * 2;
+
+        if (hasGSAP) {
+          window.gsap.to(btn, { x, y, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+        } else {
+          btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        }
       });
 
       btn.addEventListener('pointerleave', () => {
-        btn.style.setProperty('--mag-x', '0px');
-        btn.style.setProperty('--mag-y', '0px');
+        if (hasGSAP) {
+          window.gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+        } else {
+          btn.style.transform = '';
+        }
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. Hero Entrance, Scroll Zoom & Fly Cards (GSAP + ScrollTrigger)
-     ------------------------------------------------------------------------ */
-  function initHeroAndScrollAnimations() {
-    if (prefersReducedMotion || !hasGsap || !hasScrollTrigger) return;
+  /* --------------------------------------------------------------------------
+     4. Hero Entrance & Subtle Scroll Zoom
+     -------------------------------------------------------------------------- */
+  function initHeroAnimation() {
+    if (prefersReducedMotion || !hasGSAP) return;
 
-    const gsap = window.gsap;
-
-    // Gentle hero entrance (elements stay visible by default if JS fails)
-    gsap.from('.hero__meta, .hero__title, .hero__aside', {
-      y: 26,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
-
-    gsap.from('.hero__frame', {
-      y: 30,
-      opacity: 0,
-      duration: 1.05,
-      delay: 0.18,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-    });
-
-    // Subtle scroll zoom on hero editorial image
-    const heroImg = document.querySelector('.hero__img');
-    if (heroImg) {
-      gsap.to(heroImg, {
-        scale: 1.08,
-        yPercent: 4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero__media',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
+    const mm = window.gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      window.gsap.from('.hero-stagger', {
+        y: 26,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
-    }
 
-    // Responsive Fly Cards choreography
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 769px)', () => {
-      gsap.utils.toArray('.fly-card').forEach((card) => {
-        const dir = card.dataset.fly === 'right' ? 1 : -1;
-        gsap.from(card, {
-          x: dir * 64,
-          y: 80,
-          rotation: dir * 3.2,
-          scale: 0.95,
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 86%',
-            once: true,
-          },
-        });
+      window.gsap.from('.hero-media-reveal', {
+        y: 34,
+        opacity: 0,
+        duration: 1.05,
+        delay: 0.22,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
-    });
 
-    mm.add('(max-width: 768px)', () => {
-      gsap.utils.toArray('.fly-card').forEach((card) => {
-        const dir = card.dataset.fly === 'right' ? 1 : -1;
-        gsap.from(card, {
-          x: dir * 24,
-          y: 40,
-          rotation: dir * 1.8,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-    });
-
-    // Subtle gallery reveal
-    gsap.from('.gallery-item', {
-      y: 36,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '.gallery-grid',
-        start: 'top 82%',
-        once: true,
-      },
+      if (hasScrollTrigger) {
+        window.gsap.fromTo(
+          '.hero__img',
+          { scale: 1 },
+          {
+            scale: 1.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.hero__media',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     5. Interactive 3D Tilt Slider (Signature Drinks)
-     ------------------------------------------------------------------------ */
+  /* --------------------------------------------------------------------------
+     5. Signature Drinks — 3D Tilt Slider
+     -------------------------------------------------------------------------- */
   function initTiltSlider() {
     const slider = document.getElementById('tilt-slider');
     const prevBtn = document.getElementById('slider-prev');
     const nextBtn = document.getElementById('slider-next');
-    const counter = document.getElementById('slider-counter');
+    const currentEl = document.getElementById('slider-current');
     const progressBar = document.getElementById('slider-progress-bar');
-
     if (!slider) return;
 
     const cards = Array.from(slider.querySelectorAll('.tilt-card'));
-    const total = cards.length;
-    if (!total) return;
+    if (!cards.length) return;
 
-    const formatIndex = (num) => String(num).padStart(2, '0');
+    let activeIndex = 0;
 
     const getStepWidth = () => {
       const first = cards[0];
-      const track = slider.querySelector('.tilt-slider__track');
-      const gap = track ? parseFloat(window.getComputedStyle(track).gap) || 24 : 24;
+      const track = slider.querySelector('.tilt-track');
+      const gap = track ? parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24') : 24;
       return first.getBoundingClientRect().width + gap;
     };
 
     const updateUI = () => {
       const maxScroll = Math.max(1, slider.scrollWidth - slider.clientWidth);
-      const ratio = Math.max(0, Math.min(1, slider.scrollLeft / maxScroll));
-      const activeIdx = Math.min(
-        total,
-        Math.max(1, Math.round(ratio * (total - 1)) + 1)
-      );
+      const ratio = Math.min(1, Math.max(0, slider.scrollLeft / maxScroll));
+      const step = getStepWidth();
+      activeIndex = Math.min(cards.length - 1, Math.max(0, Math.round(slider.scrollLeft / step)));
 
-      if (counter) {
-        counter.textContent = `${formatIndex(activeIdx)} / ${formatIndex(total)}`;
+      if (currentEl) {
+        currentEl.textContent = String(activeIndex + 1).padStart(2, '0');
       }
       if (progressBar) {
-        const minPct = 100 / total;
-        progressBar.style.width = `${Math.max(minPct, ratio * 100)}%`;
+        const minWidthPct = 100 / cards.length;
+        const barWidth = Math.max(minWidthPct, (slider.clientWidth / slider.scrollWidth) * 100);
+        const travel = Math.max(0, 100 - barWidth);
+        const offsetPct = travel > 0 ? ((ratio * travel) / barWidth) * 100 : 0;
+        progressBar.style.width = `${barWidth.toFixed(1)}%`;
+        progressBar.style.transform = `translateX(${offsetPct.toFixed(2)}%)`;
       }
-      if (prevBtn) prevBtn.disabled = slider.scrollLeft <= 6;
-      if (nextBtn) nextBtn.disabled = slider.scrollLeft >= maxScroll - 6;
+      if (prevBtn) prevBtn.disabled = slider.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = slider.scrollLeft >= maxScroll - 4;
     };
 
-    const scrollByCards = (direction) => {
-      slider.scrollBy({
-        left: direction * getStepWidth(),
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
+    const scrollToIndex = (index) => {
+      const clamped = Math.max(0, Math.min(cards.length - 1, index));
+      const left = clamped * getStepWidth();
+      slider.scrollTo({ left, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     };
 
-    if (prevBtn) prevBtn.addEventListener('click', () => scrollByCards(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scrollByCards(1));
+    prevBtn?.addEventListener('click', () => scrollToIndex(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => scrollToIndex(activeIndex + 1));
 
-    slider.addEventListener('scroll', updateUI, { passive: true });
-    window.addEventListener('resize', updateUI);
-    updateUI();
-
-    // Keyboard navigation when focused
     slider.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
-        scrollByCards(1);
+        scrollToIndex(activeIndex + 1);
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        scrollByCards(-1);
+        scrollToIndex(activeIndex - 1);
       }
     });
 
-    // Pointer drag-to-scroll (desktop convenience)
-    let isDragging = false;
+    slider.addEventListener('scroll', updateUI, { passive: true });
+    window.addEventListener('resize', updateUI, { passive: true });
+    updateUI();
+
+    // Pointer drag-to-scroll for desktop mice
+    let isPointerDown = false;
     let startX = 0;
     let startScrollLeft = 0;
 
     slider.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'touch' || event.button !== 0) return;
-      isDragging = true;
+      isPointerDown = true;
       startX = event.clientX;
       startScrollLeft = slider.scrollLeft;
+      slider.classList.add('is-dragging');
     });
 
     window.addEventListener('pointermove', (event) => {
-      if (!isDragging) return;
+      if (!isPointerDown) return;
       const dx = event.clientX - startX;
-      if (Math.abs(dx) > 4) {
-        slider.scrollLeft = startScrollLeft - dx;
-      }
+      slider.scrollLeft = startScrollLeft - dx * 1.15;
     });
 
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
+    const stopDragging = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      slider.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', stopDragging);
+    window.addEventListener('pointercancel', stopDragging);
 
-    // Touch/mobile subtle 3D swipe perspective on slider scroll
-    if (!hasFinePointer && !prefersReducedMotion) {
-      let swipeRaf = null;
-      const updateSwipeTilt = () => {
-        const sliderRect = slider.getBoundingClientRect();
-        const sliderCenter = sliderRect.left + sliderRect.width / 2;
-        cards.forEach((card) => {
-          const inner = card.querySelector('.tilt-card__inner');
-          if (!inner) return;
+    // 3D Tilt effect on each card (fine pointers & motion enabled)
+    if (!prefersReducedMotion && hasFinePointer) {
+      cards.forEach((card) => {
+        const inner = card.querySelector('.tilt-card__inner');
+        if (!inner) return;
+
+        card.addEventListener('pointermove', (event) => {
+          if (isPointerDown) return;
           const rect = card.getBoundingClientRect();
-          const cardCenter = rect.left + rect.width / 2;
-          const normalized = Math.max(-1, Math.min(1, (cardCenter - sliderCenter) / (sliderRect.width * 0.75)));
-          const rotY = normalized * -4.5;
-          const scale = 1 - Math.abs(normalized) * 0.03;
-          inner.style.transform = `rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        });
-      };
-      slider.addEventListener('scroll', () => {
-        if (swipeRaf) return;
-        swipeRaf = window.requestAnimationFrame(() => {
-          swipeRaf = null;
-          updateSwipeTilt();
-        });
-      }, { passive: true });
-      window.addEventListener('resize', updateSwipeTilt);
-      updateSwipeTilt();
-      return;
-    }
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          const rotateY = (px - 0.5) * 14;
+          const rotateX = (0.5 - py) * 11;
 
-    // 3D Tilt interaction per card (desktop fine pointer)
-    if (prefersReducedMotion || !hasFinePointer) return;
-
-    const maxTilt = 7.5;
-    cards.forEach((card) => {
-      const inner = card.querySelector('.tilt-card__inner');
-      if (!inner) return;
-
-      let rafId = null;
-
-      card.addEventListener('pointerenter', () => {
-        inner.classList.remove('is-resetting');
-        card.classList.add('is-tilting');
-      });
-
-      card.addEventListener('pointermove', (event) => {
-        if (isDragging) return;
-        const rect = card.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width;
-        const py = (event.clientY - rect.top) / rect.height;
-        const rotateY = (px - 0.5) * (maxTilt * 2);
-        const rotateX = (0.5 - py) * (maxTilt * 2);
-
-        if (rafId) window.cancelAnimationFrame(rafId);
-        rafId = window.requestAnimationFrame(() => {
-          inner.style.transform =
-            `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
           inner.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
           inner.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+          inner.style.setProperty('--glare-opacity', '1');
+
+          if (hasGSAP) {
+            window.gsap.to(inner, {
+              rotateX,
+              rotateY,
+              z: 10,
+              duration: 0.35,
+              ease: 'power2.out',
+              transformPerspective: 1100,
+              overwrite: 'auto',
+            });
+          } else {
+            inner.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          }
+        });
+
+        card.addEventListener('pointerleave', () => {
+          inner.style.setProperty('--glare-opacity', '0');
+          if (hasGSAP) {
+            window.gsap.to(inner, {
+              rotateX: 0,
+              rotateY: 0,
+              z: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+              transformPerspective: 1100,
+              overwrite: 'auto',
+            });
+          } else {
+            inner.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+          }
         });
       });
+    }
+  }
 
-      card.addEventListener('pointerleave', () => {
-        if (rafId) window.cancelAnimationFrame(rafId);
-        card.classList.remove('is-tilting');
-        inner.classList.add('is-resetting');
-        inner.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+  /* --------------------------------------------------------------------------
+     6. Fly Cards — Experiența & Povestea (ScrollTrigger)
+     -------------------------------------------------------------------------- */
+  function initFlyCards() {
+    if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) return;
+
+    const mm = window.gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      document.querySelectorAll('.fly-card').forEach((card, index) => {
+        const dir = card.getAttribute('data-fly-dir') || 'bottom';
+        const fromVars = {
+          opacity: 0,
+          scale: 0.95,
+          y: 72,
+          x: 0,
+          rotation: index % 2 === 0 ? -2.2 : 2.2,
+        };
+
+        if (dir === 'left') {
+          fromVars.x = -56;
+          fromVars.y = 44;
+          fromVars.rotation = -3;
+        } else if (dir === 'right') {
+          fromVars.x = 56;
+          fromVars.y = 44;
+          fromVars.rotation = 3;
+        }
+
+        window.gsap.from(card, {
+          ...fromVars,
+          duration: 0.95,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 87%',
+            once: true,
+          },
+        });
+      });
+    });
+
+    // Subtle inner image parallax on desktop (avoids conflicting with card entrance transform)
+    mm.add('(min-width: 1025px) and (prefers-reduced-motion: no-preference)', () => {
+      document.querySelectorAll('.fly-card__media img').forEach((img) => {
+        window.gsap.fromTo(
+          img,
+          { scale: 1.08, yPercent: -4 },
+          {
+            scale: 1.08,
+            yPercent: 4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('.fly-card'),
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Extended Menu Filter Tabs
-     ------------------------------------------------------------------------ */
+  /* --------------------------------------------------------------------------
+     7. Menu Extended Filter Tabs
+     -------------------------------------------------------------------------- */
   function initMenuFilter() {
     const tabs = Array.from(document.querySelectorAll('.menu-tab'));
     const groups = Array.from(document.querySelectorAll('.menu-group'));
     if (!tabs.length || !groups.length) return;
 
-    const applyFilter = (filter, activeTab) => {
+    const activateTab = (targetTab) => {
+      const category = targetTab.getAttribute('data-category');
+
       tabs.forEach((tab) => {
-        const selected = tab === activeTab;
-        tab.classList.toggle('is-active', selected);
-        tab.setAttribute('aria-selected', String(selected));
+        const isActive = tab === targetTab;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
       });
 
-      if (activeTab && typeof activeTab.scrollIntoView === 'function') {
-        activeTab.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-          inline: 'center',
-          block: 'nearest',
-        });
-      }
-
-      const visibleGroups = [];
+      const visibleItems = [];
       groups.forEach((group) => {
-        const show = filter === 'all' || group.dataset.category === filter;
+        const groupName = group.getAttribute('data-group');
+        const show = category === 'all' || groupName === category;
         group.hidden = !show;
-        if (show) visibleGroups.push(group);
+        if (show) {
+          visibleItems.push(...group.querySelectorAll('.menu-item'));
+        }
       });
 
-      if (!prefersReducedMotion && hasGsap && visibleGroups.length) {
-        const items = visibleGroups.flatMap((g) => Array.from(g.querySelectorAll('.menu-item')));
+      if (!prefersReducedMotion && hasGSAP && visibleItems.length) {
         window.gsap.fromTo(
-          items,
-          { y: 14, opacity: 0 },
+          visibleItems,
+          { opacity: 0, y: 14 },
           {
-            y: 0,
             opacity: 1,
+            y: 0,
             duration: 0.45,
-            stagger: 0.02,
+            stagger: 0.025,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
@@ -486,143 +447,158 @@
       }
 
       if (hasScrollTrigger) {
-        window.setTimeout(() => {
-          window.ScrollTrigger.refresh();
-        }, 80);
+        requestAnimationFrame(() => window.ScrollTrigger.refresh());
       }
     };
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => {
-        applyFilter(tab.dataset.filter || 'all', tab);
-      });
+      tab.addEventListener('click', () => activateTab(tab));
 
       tab.addEventListener('keydown', (event) => {
         let nextIndex = null;
         if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
         if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-        if (nextIndex === null) return;
-
-        event.preventDefault();
-        const nextTab = tabs[nextIndex];
-        nextTab.focus();
-        applyFilter(nextTab.dataset.filter || 'all', nextTab);
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          activateTab(tabs[nextIndex]);
+        }
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     7. Reservation Modal (<dialog>)
-     ------------------------------------------------------------------------ */
+  /* --------------------------------------------------------------------------
+     8. Gallery Reveal
+     -------------------------------------------------------------------------- */
+  function initGalleryReveal() {
+    if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) return;
+
+    const mm = window.gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      window.gsap.from('.gallery-item', {
+        y: 36,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gallery-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     9. Reservation Modal
+     -------------------------------------------------------------------------- */
   function initReservationModal() {
-    const dialog = document.getElementById('reservation-modal');
-    const closeBtn = document.getElementById('close-reservation');
+    const modal = document.getElementById('reservation-modal');
     const form = document.getElementById('reservation-form');
-    const feedback = document.getElementById('reservation-feedback');
-    const dateInput = document.getElementById('res-date');
+    const successEl = document.getElementById('reservation-success');
+    const summaryEl = document.getElementById('reservation-summary');
+    const errorEl = document.getElementById('reservation-error');
+    const dateInput = document.getElementById('reservation-date');
+    if (!modal || !form) return;
 
-    if (!dialog || !form) return;
+    let lastFocused = null;
 
-    // Default to tomorrow
+    // Set default & minimum date to today
+    const today = new Date().toISOString().split('T')[0];
     if (dateInput) {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const iso = tomorrow.toISOString().split('T')[0];
-      dateInput.value = iso;
-      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      if (!dateInput.value) dateInput.value = today;
     }
 
-    const openDialog = () => {
-      if (feedback) {
-        feedback.hidden = true;
-        feedback.classList.remove('is-error');
-        feedback.textContent = '';
-      }
-      if (lenisInstance) lenisInstance.stop();
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
+    const openModal = (trigger) => {
+      lastFocused = trigger || document.activeElement;
+      closeDrawer();
+      form.hidden = false;
+      if (successEl) successEl.hidden = true;
+      if (errorEl) errorEl.hidden = true;
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      if (lenis) lenis.stop();
+      document.body.style.overflow = 'hidden';
+
+      const firstInput = form.querySelector('input[name="name"]');
+      setTimeout(() => firstInput?.focus(), 120);
+    };
+
+    const closeModal = () => {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
       }
     };
 
-    const closeDialog = () => {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-      if (lenisInstance) lenisInstance.start();
-    };
-
-    document.querySelectorAll('[data-open-reservation]').forEach((trigger) => {
-      trigger.addEventListener('click', openDialog);
+    document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', () => openModal(trigger));
     });
 
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeDialog);
-    }
-
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) {
-        closeDialog();
-      }
+    modal.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', closeModal);
     });
 
-    dialog.addEventListener('close', () => {
-      if (lenisInstance) lenisInstance.start();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (modal.classList.contains('is-open')) closeModal();
+        else if (drawer?.classList.contains('is-open')) closeDrawer();
+      }
     });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        if (feedback) {
-          feedback.hidden = false;
-          feedback.classList.add('is-error');
-          feedback.textContent = 'Te rugăm să completezi numele și data rezervării.';
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      const date = String(data.get('date') || '').trim();
+      const time = String(data.get('time') || '').trim();
+      const guests = String(data.get('guests') || '').trim();
+
+      if (!name || !contact || !date) {
+        if (errorEl) {
+          errorEl.textContent = 'Te rugăm să completezi numele, datele de contact și data dorită.';
+          errorEl.hidden = false;
         }
         return;
       }
 
-      const name = form.elements.name.value.trim();
-      const guests = form.elements.guests.value;
-      const zone = form.elements.zone.value;
-      const date = form.elements.date.value;
-      const time = form.elements.time.value;
+      if (errorEl) errorEl.hidden = true;
+      form.hidden = true;
 
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.classList.remove('is-error');
-        feedback.textContent =
-          `Mulțumim, ${name}! Cererea pentru ${guests} pers. (${zone}) pe ${date} la ora ${time} a fost înregistrată. Te așteptăm cu cafea proaspătă.`;
+      if (summaryEl) {
+        const guestLabel = guests === '1' ? '1 persoană' : `${guests} persoane`;
+        summaryEl.textContent = `Mulțumim, ${name}. Am reținut solicitarea pentru ${guestLabel} în data de ${date}, la ora ${time}. Confirmarea revine rapid la ${contact}.`;
       }
-
+      if (successEl) successEl.hidden = false;
       form.reset();
-      if (dateInput) {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        dateInput.value = tomorrow.toISOString().split('T')[0];
-      }
+      if (dateInput) dateInput.value = today;
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Boot
-     ------------------------------------------------------------------------ */
-  function init() {
-    initSmoothScroll();
-    initHeader();
-    initMagneticButtons();
-    initHeroAndScrollAnimations();
-    initTiltSlider();
-    initMenuFilter();
-    initReservationModal();
-  }
+  /* --------------------------------------------------------------------------
+     Init All
+     -------------------------------------------------------------------------- */
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  initSmoothScroll();
+  initHeader();
+  initMagneticButtons();
+  initHeroAnimation();
+  initTiltSlider();
+  initFlyCards();
+  initMenuFilter();
+  initGalleryReveal();
+  initReservationModal();
 })();

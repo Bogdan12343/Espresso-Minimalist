@@ -33,8 +33,9 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn--outline btn--sm js-magnetic" data-open-reservation>
-          <span class="btn__label">Rezervă o masă</span>
+        <button type="button" class="btn btn--outline btn--sm js-magnetic header-cta" data-open-reservation>
+          <span class="btn__label header-cta__full">Rezervă o masă</span>
+          <span class="btn__label header-cta__short" aria-hidden="true">Rezervă</span>
           <span class="btn__arrow" aria-hidden="true">→</span>
         </button>
 
@@ -165,7 +166,7 @@
         </div>
       </div>
 
-      <div class="tilt-slider" id="tilt-slider" tabindex="0" aria-roledescription="carusel" aria-label="Băuturi semnătură">
+      <div class="tilt-slider" id="tilt-slider" tabindex="0" data-lenis-prevent aria-roledescription="carusel" aria-label="Băuturi semnătură">
         <div class="tilt-slider__track" id="tilt-track">
           <article class="tilt-card">
             <div class="tilt-card__inner">
@@ -478,7 +479,7 @@
           </p>
         </div>
 
-        <div class="menu-tabs-wrap">
+        <div class="menu-tabs-wrap" data-lenis-prevent>
           <div class="menu-tabs" role="tablist" aria-label="Categorii meniu">
             <button
               type="button"

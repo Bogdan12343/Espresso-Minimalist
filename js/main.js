@@ -242,8 +242,11 @@
 
     mm.add('(max-width: 768px)', () => {
       gsap.utils.toArray('.fly-card').forEach((card) => {
+        const dir = card.dataset.fly === 'right' ? 1 : -1;
         gsap.from(card, {
-          y: 44,
+          x: dir * 24,
+          y: 40,
+          rotation: dir * 1.8,
           opacity: 0,
           duration: 0.85,
           ease: 'power3.out',
@@ -366,7 +369,36 @@
       isDragging = false;
     });
 
-    // 3D Tilt interaction per card
+    // Touch/mobile subtle 3D swipe perspective on slider scroll
+    if (!hasFinePointer && !prefersReducedMotion) {
+      let swipeRaf = null;
+      const updateSwipeTilt = () => {
+        const sliderRect = slider.getBoundingClientRect();
+        const sliderCenter = sliderRect.left + sliderRect.width / 2;
+        cards.forEach((card) => {
+          const inner = card.querySelector('.tilt-card__inner');
+          if (!inner) return;
+          const rect = card.getBoundingClientRect();
+          const cardCenter = rect.left + rect.width / 2;
+          const normalized = Math.max(-1, Math.min(1, (cardCenter - sliderCenter) / (sliderRect.width * 0.75)));
+          const rotY = normalized * -4.5;
+          const scale = 1 - Math.abs(normalized) * 0.03;
+          inner.style.transform = `rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        });
+      };
+      slider.addEventListener('scroll', () => {
+        if (swipeRaf) return;
+        swipeRaf = window.requestAnimationFrame(() => {
+          swipeRaf = null;
+          updateSwipeTilt();
+        });
+      }, { passive: true });
+      window.addEventListener('resize', updateSwipeTilt);
+      updateSwipeTilt();
+      return;
+    }
+
+    // 3D Tilt interaction per card (desktop fine pointer)
     if (prefersReducedMotion || !hasFinePointer) return;
 
     const maxTilt = 7.5;
@@ -421,6 +453,14 @@
         tab.classList.toggle('is-active', selected);
         tab.setAttribute('aria-selected', String(selected));
       });
+
+      if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+        activeTab.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          inline: 'center',
+          block: 'nearest',
+        });
+      }
 
       const visibleGroups = [];
       groups.forEach((group) => {

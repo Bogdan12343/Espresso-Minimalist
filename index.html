@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espresso Minimalist — Cafenea Artizanală · București</title>
+  <meta name="description" content="Cafenea artizanală și spațiu editorial în inima Bucureștiului. Cafea de specialitate prăjită în loturi mici, ceramică mată și patiserie cu unt franțuzesc.">
+  <meta name="theme-color" content="#F7F3ED">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Sari la conținut</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Header Minimal -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#top" aria-label="Espresso Minimalist — Acasă">
+        Espresso <em>Minimalist</em>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigație principală">
+        <a class="nav-link" href="#semnatura">Semnătură</a>
+        <a class="nav-link" href="#poveste">Povestea</a>
+        <a class="nav-link" href="#meniu">Meniu</a>
+        <a class="nav-link" href="#atmosfera">Atmosferă</a>
+        <a class="nav-link" href="#locatie">Locație</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline btn--sm js-magnetic" data-open-reservation>
+          <span class="btn__label">Rezervă o masă</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Deschide meniul de navigare"
+        >
+          <span class="nav-toggle__line" aria-hidden="true"></span>
+          <span class="nav-toggle__line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Navigație mobilă">
+        <a class="mobile-nav__link" href="#semnatura">
+          <span>Semnătură</span><span class="mobile-nav__num">01</span>
+        </a>
+        <a class="mobile-nav__link" href="#poveste">
+          <span>Povestea</span><span class="mobile-nav__num">02</span>
+        </a>
+        <a class="mobile-nav__link" href="#meniu">
+          <span>Meniu</span><span class="mobile-nav__num">03</span>
+        </a>
+        <a class="mobile-nav__link" href="#atmosfera">
+          <span>Atmosferă</span><span class="mobile-nav__num">04</span>
+        </a>
+        <a class="mobile-nav__link" href="#locatie">
+          <span>Locație</span><span class="mobile-nav__num">05</span>
+        </a>
+        <div class="mobile-nav__cta">
+          <button type="button" class="btn btn--primary btn--full" data-open-reservation>
+            <span class="btn__label">Rezervă o masă</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Editorial -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero__meta">
+          <p class="eyebrow">București · Str. C.A. Rosetti 24 · Est. 2021</p>
+          <p class="hero__status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Deschis azi · 07:30 – 19:00
+          </p>
+        </div>
+
+        <div class="hero__head">
+          <h1 class="hero__title">
+            Ritualul tăcut al <em>dimineții perfecte.</em>
+          </h1>
+
+          <div class="hero__aside">
+            <p class="hero__subtitle">
+              Cafea de specialitate prăjită în loturi mici, ceramică mată lucrată manual
+              și patiserie cu unt franțuzesc scoasă din cuptor în fiecare dimineață.
+            </p>
+            <div class="hero__actions">
+              <a href="#meniu" class="btn btn--primary js-magnetic">
+                <span class="btn__label">Descoperă Meniul</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="btn btn--secondary js-magnetic" data-open-reservation>
+                <span class="btn__label">Rezervă o masă</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__media">
+          <div class="hero__frame">
+            <img
+              class="hero__img"
+              src="assets/images/hero.png"
+              alt="Espresso dublu servit în ceașcă ceramică mată crem-oat cu margine maro-espresso alături de un croissant artizanal cald cu unt pe masă minimalistă din stejar deschis"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="hero__caption">
+            <span>Ediția de Dimineață — Double Espresso &amp; Croissant cu unt AOP</span>
+            <span>Lumină naturală · 08:15</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Slider Tilt — Băuturi Semnătură -->
+    <section id="semnatura" class="section signature-section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">01 — Băuturi Semnătură</p>
+            <h2 class="section-title">Selecția <em>Barista</em></h2>
+          </div>
+
+          <div class="slider-controls" aria-label="Controale slider băuturi semnătură">
+            <span class="slider-counter" id="slider-counter" aria-live="polite">01 / 06</span>
+            <div class="slider-buttons">
+              <button
+                type="button"
+                class="btn-icon js-magnetic"
+                id="slider-prev"
+                aria-label="Cardul anterior"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                class="btn-icon js-magnetic"
+                id="slider-next"
+                aria-label="Cardul următor"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tilt-slider" id="tilt-slider" tabindex="0" aria-roledescription="carusel" aria-label="Băuturi semnătură">
+        <div class="tilt-slider__track" id="tilt-track">
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/espresso.png"
+                  alt="Double Espresso cu cremă de alune în ceașcă ceramică mată crem-oat cu margine fină maro-espresso"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Origine Unică</span>
+                  <span class="tilt-card__index">01</span>
+                </div>
+                <h3 class="tilt-card__title">Double Espresso</h3>
+                <p class="tilt-card__notes">Ciocolată neagră, alune prăjite, caramel brun și final catifelat.</p>
+                <div class="tilt-card__footer">
+                  <span>60 ml</span>
+                  <span class="tilt-card__price">16 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/cappuccino.png"
+                  alt="Flat White cu latte art tulip curat în cană ceramică mată crem-oat cu margine fină maro-espresso"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Clasica Casei</span>
+                  <span class="tilt-card__index">02</span>
+                </div>
+                <h3 class="tilt-card__title">Flat White</h3>
+                <p class="tilt-card__notes">Dublu ristretto și microspumă mătăsoasă, dulceață naturală de lapte.</p>
+                <div class="tilt-card__footer">
+                  <span>190 ml</span>
+                  <span class="tilt-card__price">22 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/cortado-caramel.png"
+                  alt="Roasted Caramel Latte cu microspumă caldă și caramel prăjit în cană ceramică mată crem-oat"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Semnătură</span>
+                  <span class="tilt-card__index">03</span>
+                </div>
+                <h3 class="tilt-card__title">Roasted Caramel Latte</h3>
+                <p class="tilt-card__notes">Caramel de casă ars încet, un strop de sare de mare și espresso catifelat.</p>
+                <div class="tilt-card__footer">
+                  <span>260 ml</span>
+                  <span class="tilt-card__price">25 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/iced-latte.png"
+                  alt="Iced Oat Latte stratificat cu gheață clară în pahar minimalist din sticlă striată"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Infuzie Rece</span>
+                  <span class="tilt-card__index">04</span>
+                </div>
+                <h3 class="tilt-card__title">Iced Oat Latte</h3>
+                <p class="tilt-card__notes">Lapte cremos de ovăz, cuburi mari de gheață și note de cacao și migdale.</p>
+                <div class="tilt-card__footer">
+                  <span>280 ml</span>
+                  <span class="tilt-card__price">25 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/matcha.png"
+                  alt="Ceremonial Matcha Latte verde-jad catifelat în cană ceramică mată crem-oat cu margine maro-espresso"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Uji, Japonia</span>
+                  <span class="tilt-card__index">05</span>
+                </div>
+                <h3 class="tilt-card__title">Ceremonial Matcha</h3>
+                <p class="tilt-card__notes">Prima recoltă din Uji, umami delicat, final proaspăt și dulceag.</p>
+                <div class="tilt-card__footer">
+                  <span>220 ml</span>
+                  <span class="tilt-card__price">26 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card">
+            <div class="tilt-card__inner">
+              <div class="tilt-card__glare" aria-hidden="true"></div>
+              <div class="tilt-card__media">
+                <img
+                  src="assets/images/croissant.png"
+                  alt="Croissant artizanal cu unt auriu și straturi foietate pe farfurie ceramică mată crem-oat"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  draggable="false"
+                >
+              </div>
+              <div class="tilt-card__body">
+                <div class="tilt-card__top">
+                  <span class="tilt-card__tag">Perechea Ideală</span>
+                  <span class="tilt-card__index">06</span>
+                </div>
+                <h3 class="tilt-card__title">Croissant &amp; Cortado</h3>
+                <p class="tilt-card__notes">Foietaj cu unt franțuzesc fermentat 72h servit alături de un Cortado cald.</p>
+                <div class="tilt-card__footer">
+                  <span>Ritual matinal</span>
+                  <span class="tilt-card__price">34 lei</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="slider-progress" aria-hidden="true">
+          <div class="slider-progress__bar" id="slider-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Fly Cards — Experiența & Povestea -->
+    <section id="poveste" class="section story-section">
+      <div class="container">
+        <div class="story-layout">
+          <div class="story-intro">
+            <p class="eyebrow">02 — Povestea &amp; Atmosfera</p>
+            <h2 class="section-title">Timp încetinit, <em>detalii esențiale.</em></h2>
+            <p class="story-lead">
+              Am construit Espresso Minimalist ca o pauză sinceră de la ritmul orașului:
+              lumina intră încet pe pereții de var cald, muzica rămâne în șoaptă, iar fiecare
+              ceașcă păstrează exact căldura și textura pe care o merită o dimineață bună.
+            </p>
+
+            <dl class="story-stats">
+              <div class="story-stat">
+                <dt>Fermentare aluat cu maia și unt</dt>
+                <dd>72h</dd>
+              </div>
+              <div class="story-stat">
+                <dt>Temperatură precisă de extracție</dt>
+                <dd>92°C</dd>
+              </div>
+              <div class="story-stat">
+                <dt>Arabica de origine unică trasabilă</dt>
+                <dd>100%</dd>
+              </div>
+            </dl>
+
+            <a href="#atmosfera" class="btn btn--outline js-magnetic">
+              <span class="btn__label">Vezi galeria</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="fly-cards">
+            <article class="fly-card" data-fly="left">
+              <div class="fly-card__media">
+                <img
+                  src="assets/images/atmosphere-pour.png"
+                  alt="Mâinile unui barista turnând lapte spumat mătăsos într-o cană ceramică mată crem-oat cu margine maro-espresso"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                >
+              </div>
+              <div class="fly-card__content">
+                <span class="fly-card__num">01 · Origine &amp; Prăjire</span>
+                <h3 class="fly-card__title">Loturi mici, prăjite săptămânal</h3>
+                <p>
+                  Lucrăm cu ferme independente din Etiopia, Columbia și Brazilia.
+                  Profilurile ușoare și medii lasă să se simtă dulceața naturală a fructului,
+                  fără amăreală forțată.
+                </p>
+              </div>
+            </article>
+
+            <article class="fly-card" data-fly="right">
+              <div class="fly-card__media">
+                <img
+                  src="assets/images/cappuccino.png"
+                  alt="Cappuccino servit în ceașca ceramică semnătură cu glazură mată oat și margine pictată manual maro-espresso"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                >
+              </div>
+              <div class="fly-card__content">
+                <span class="fly-card__num">02 · Ceramica Noastră</span>
+                <h3 class="fly-card__title">Aceeași ceașcă, aceeași grijă</h3>
+                <p>
+                  Fiecare băutură caldă ajunge pe masă în ceramica noastră mată din gresie
+                  deschisă, finisată cu o margine fină espresso care păstrează aroma și temperatura
+                  constantă până la ultima înghițitură.
+                </p>
+              </div>
+            </article>
+
+            <article class="fly-card" data-fly="left">
+              <div class="fly-card__media">
+                <img
+                  src="assets/images/atmosphere-bar.png"
+                  alt="Interior minimalist de cafenea cu bar de travertin, rafturi de stejar și căni ceramice aliniate ordonat"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+              </div>
+              <div class="fly-card__content">
+                <span class="fly-card__num">03 · Liniște &amp; Spațiu</span>
+                <h3 class="fly-card__title">Travertin, stejar și lumină naturală</h3>
+                <p>
+                  Materialele oneste îmbătrânesc frumos. Fără panouri stridente și fără zgomot
+                  inutil — doar textura pietrei, lemnul cald și mirosul de cafea proaspăt măcinată.
+                </p>
+              </div>
+            </article>
+
+            <article class="fly-card" data-fly="right">
+              <div class="fly-card__media">
+                <img
+                  src="assets/images/croissant.png"
+                  alt="Croissant cu unt franțuzesc auriu și crocant așezat pe farfurie ceramică mată asortată"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                >
+              </div>
+              <div class="fly-card__content">
+                <span class="fly-card__num">04 · Cuptorul de Dimineață</span>
+                <h3 class="fly-card__title">Patiserie scoasă caldă la ora 07:30</h3>
+                <p>
+                  Făină organică, unt AOP cu 84% grăsime și răbdare de trei zile pentru fiecare
+                  strat de foietaj crocant. Când se termină tava de dimineață, rămâne doar
+                  promisiunea zilei următoare.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Meniu Extins & Filtrat -->
+    <section id="meniu" class="section menu-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 — Meniu de Sezon</p>
+          <h2 class="section-title">Selecție <em>zilnică</em></h2>
+          <p class="section-desc">
+            Preparate pe loc cu boabe proaspăt prăjite, lapte proaspăt de fermă sau alternativă
+            cremoasă de ovăz. Filtrează după categorie pentru a găsi ritualul potrivit.
+          </p>
+        </div>
+
+        <div class="menu-tabs-wrap">
+          <div class="menu-tabs" role="tablist" aria-label="Categorii meniu">
+            <button
+              type="button"
+              class="menu-tab is-active"
+              role="tab"
+              id="tab-all"
+              aria-selected="true"
+              aria-controls="menu-groups"
+              data-filter="all"
+            >
+              <span class="menu-tab__label">Toate</span>
+              <span class="menu-tab__count">22</span>
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-hot"
+              aria-selected="false"
+              aria-controls="group-hot"
+              data-filter="hot"
+            >
+              <span class="menu-tab__label">Espresso &amp; Cafea Caldă</span>
+              <span class="menu-tab__count">8</span>
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-cold"
+              aria-selected="false"
+              aria-controls="group-cold"
+              data-filter="cold"
+            >
+              <span class="menu-tab__label">Cafea Rece / Cold Brew</span>
+              <span class="menu-tab__count">5</span>
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-tea"
+              aria-selected="false"
+              aria-controls="group-tea"
+              data-filter="tea"
+            >
+              <span class="menu-tab__label">Ceai &amp; Matcha</span>
+              <span class="menu-tab__count">4</span>
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-pastry"
+              aria-selected="false"
+              aria-controls="group-pastry"
+              data-filter="pastry"
+            >
+              <span class="menu-tab__label">Patiserie &amp; Mic Dejun</span>
+              <span class="menu-tab__count">5</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-groups" id="menu-groups">
+          <!-- Espresso & Cafea Caldă (8) -->
+          <div class="menu-group" id="group-hot" data-category="hot">
+            <div class="menu-group__head">
+              <h3 class="menu-group__title">Espresso &amp; Cafea Caldă</h3>
+              <span class="menu-group__sub">Servite în ceramica noastră mată · 92°C</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Espresso</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">13 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Cacao amăruie, coajă de portocală confiată și aciditate curată.</p>
+                  <span class="menu-item__size">30 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Double Espresso</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">16 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Cremă densă de alune prăjite, ciocolată neagră 70% și final lung.</p>
+                  <span class="menu-item__size">60 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Americano</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">17 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Double espresso alungit cu apă filtrată fierbinte, note de migdale și miere.</p>
+                  <span class="menu-item__size">180 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Cortado</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">19 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Echilibru 1:1 între espresso intens și lapte texturat fin la 60°C.</p>
+                  <span class="menu-item__size">120 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Cappuccino</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">21 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Espresso de origine, microspumă aerată și dulceață naturală de cremă.</p>
+                  <span class="menu-item__size">180 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Flat White</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">22 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Dublu ristretto cu lapte catifelat și profil intens de ciocolată cu lapte.</p>
+                  <span class="menu-item__size">190 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Cafe Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">23 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Shot de espresso cremos în lapte aburit fin, note blânde de biscuite.</p>
+                  <span class="menu-item__size">260 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Roasted Caramel Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">25 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Caramel artizanal ars încet, un vârf de sare de mare și lapte catifelat.</p>
+                  <span class="menu-item__size">260 ml</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Cafea Rece / Cold Brew (5) -->
+          <div class="menu-group" id="group-cold" data-category="cold">
+            <div class="menu-group__head">
+              <h3 class="menu-group__title">Cafea Rece / Cold Brew</h3>
+              <span class="menu-group__sub">Servite în pahare striate cu gheață clară</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Cold Brew 18h</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">22 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Infuzie lentă la rece cu note de fructe negre, cacao și aciditate minimă.</p>
+                  <span class="menu-item__size">250 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Iced Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">23 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Espresso turnat lent peste lapte rece integral și cuburi mari de gheață.</p>
+                  <span class="menu-item__size">280 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Iced Oat Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">25 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Lapte de ovăz barista rece, dulceață de cereale prăjite și espresso echilibrat.</p>
+                  <span class="menu-item__size">280 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Espresso Tonic</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">25 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Apă tonică botanică, double espresso fructat și coajă proaspătă de portocală.</p>
+                  <span class="menu-item__size">260 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Iced Roasted Caramel</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">26 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Versiunea rece a semnăturii noastre, cu caramel prăjit și final răcoros.</p>
+                  <span class="menu-item__size">280 ml</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ceai & Matcha (4) -->
+          <div class="menu-group" id="group-tea" data-category="tea">
+            <div class="menu-group__head">
+              <h3 class="menu-group__title">Ceai &amp; Matcha</h3>
+              <span class="menu-group__sub">Recolte japoneze &amp; infuzii botanice</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Ceremonial Matcha Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">26 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Matcha organic de primă recoltă din Uji, umami fin și spumă catifelată.</p>
+                  <span class="menu-item__size">220 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Hojicha Latte</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">25 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Ceai verde japonez prăjit, conținut redus de cofeină, note de nucă și caramel.</p>
+                  <span class="menu-item__size">220 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Chai Latte Artizanal</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">24 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Decoct de ceai negru Assam cu cardamom, scorțișoară Ceylon, ghimbir și cuișoare.</p>
+                  <span class="menu-item__size">240 ml</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Infuzie de Frunze Întregi</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">19 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Selecția zilei: Earl Grey cu bergamotă, mușețel roman sau oolong floral.</p>
+                  <span class="menu-item__size">300 ml</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Patiserie & Mic Dejun (5) -->
+          <div class="menu-group" id="group-pastry" data-category="pastry">
+            <div class="menu-group__head">
+              <h3 class="menu-group__title">Patiserie &amp; Mic Dejun</h3>
+              <span class="menu-group__sub">Coapte proaspăt în fiecare dimineață</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Croissant cu Unt AOP</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">16 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Foietaj fermentat 72h cu unt franțuzesc de 84%, crustă aurie și miez aerat.</p>
+                  <span class="menu-item__size">85 g</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Pain au Chocolat</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">18 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Straturi fine de unt cu două batoane de ciocolată neagră Valrhona 66%.</p>
+                  <span class="menu-item__size">95 g</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Tartă Artizanală cu Pere &amp; Migdale</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">24 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Aluat fraged cu cremă frangipane de migdale și pere poșate cu vanilie.</p>
+                  <span class="menu-item__size">120 g</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Banana Bread cu Nuci Pecan</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">21 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Blat umed cu banane coapte lent, nuci pecan prăjite și un strop de espresso.</p>
+                  <span class="menu-item__size">115 g</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item__row">
+                  <span class="menu-item__name">Brioche cu Cardamom &amp; Portocală</span>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <span class="menu-item__price">19 lei</span>
+                </div>
+                <div class="menu-item__meta">
+                  <p class="menu-item__desc">Nod scandinav moale, semințe proaspăt zdrobite de cardamom și coajă de citrice.</p>
+                  <span class="menu-item__size">100 g</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="menu-note">
+          Lapte vegetal (ovăz, migdale sau mazăre barista) disponibil la cerere: <strong>+3 lei</strong>.
+          Toate băuturile pe bază de espresso pot fi preparate cu origine <strong>decofeinizată Swiss Water</strong>, fără cost suplimentar.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Galerie / Atmosferă -->
+    <section id="atmosfera" class="section gallery-section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">04 — Galerie &amp; Atmosferă</p>
+            <h2 class="section-title">Lumină, textură, <em>ritual.</em></h2>
+          </div>
+          <p class="section-desc section-desc--compact">
+            Câteva cadre surprinse dimineața devreme, între prima extracție și ultima tavă caldă.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-item--1">
+            <div class="gallery-item__frame">
+              <img
+                src="assets/images/atmosphere-bar.png"
+                alt="Barul minimalist din travertin cu espressor de nuc și rafturi din stejar pline cu ceramică crem-oat"
+                width="1152"
+                height="864"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="gallery-item__cap">
+              <span>Barul de travertin</span><span>01</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--2">
+            <div class="gallery-item__frame">
+              <img
+                src="assets/images/iced-latte.png"
+                alt="Iced Oat Latte în pahar din sticlă striată în lumină caldă de dimineață"
+                width="864"
+                height="1152"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="gallery-item__cap">
+              <span>Sticlă striată &amp; lumină</span><span>02</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--3">
+            <div class="gallery-item__frame">
+              <img
+                src="assets/images/atmosphere-pour.png"
+                alt="Barista turnând microspumă catifelată în ceașca ceramică semnătură"
+                width="864"
+                height="1152"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="gallery-item__cap">
+              <span>Turnarea de dimineață</span><span>03</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--4">
+            <div class="gallery-item__frame">
+              <img
+                src="assets/images/matcha.png"
+                alt="Matcha Latte ceremonial servit în cana ceramică mată crem-oat"
+                width="864"
+                height="1152"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="gallery-item__cap">
+              <span>Matcha din Uji</span><span>04</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--5">
+            <div class="gallery-item__frame">
+              <img
+                src="assets/images/croissant.png"
+                alt="Croissant artizanal auriu servit pe farfurie ceramică mată cu margine maro-espresso"
+                width="864"
+                height="1152"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="gallery-item__cap">
+              <span>Unt AOP · 72h</span><span>05</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Locație & Program -->
+    <section id="locatie" class="section location-section">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info">
+            <p class="eyebrow">05 — Ne găsești aici</p>
+            <h2 class="section-title">Vino pentru o pauză <em>fără grabă.</em></h2>
+
+            <address class="location-address">
+              <p class="location-address__street">Strada C.A. Rosetti 24</p>
+              <p>Sector 2, 020015 București, România</p>
+              <div class="location-contacts">
+                <a class="nav-link" href="tel:+40213104820">+40 21 310 4820</a>
+                <a class="nav-link" href="mailto:salut@espressominimalist.ro">salut@espressominimalist.ro</a>
+              </div>
+            </address>
+
+            <div class="schedule" aria-label="Program de funcționare">
+              <div class="schedule__row">
+                <span>Luni – Vineri</span>
+                <span class="schedule__time">07:30 – 19:00</span>
+              </div>
+              <div class="schedule__row">
+                <span>Sâmbătă</span>
+                <span class="schedule__time">08:30 – 19:00</span>
+              </div>
+              <div class="schedule__row">
+                <span>Duminică</span>
+                <span class="schedule__time">09:00 – 18:00</span>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://maps.google.com/?q=Strada+C.A.+Rosetti+24+Bucuresti"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary js-magnetic"
+              >
+                <span class="btn__label">Deschide în Google Maps</span>
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="btn btn--secondary js-magnetic" data-open-reservation>
+                <span class="btn__label">Rezervă o masă</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="https://maps.google.com/?q=Strada+C.A.+Rosetti+24+Bucuresti"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-card"
+            aria-label="Harta zonei Strada C.A. Rosetti 24 — Deschide în Google Maps"
+          >
+            <svg
+              class="map-svg"
+              viewBox="0 0 600 480"
+              role="img"
+              aria-label="Hartă minimalistă cu localizarea Espresso Minimalist pe Strada C.A. Rosetti 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="600" height="480" fill="#EFE9DF"/>
+              <!-- Urban blocks -->
+              <rect x="44" y="42" width="138" height="106" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="210" y="34" width="166" height="114" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="404" y="42" width="152" height="118" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="44" y="182" width="144" height="122" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="216" y="182" width="160" height="112" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="404" y="190" width="152" height="104" rx="2" fill="#E6DEC9" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="44" y="336" width="158" height="102" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="232" y="328" width="144" height="110" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+              <rect x="404" y="328" width="152" height="110" rx="2" fill="#F7F3ED" stroke="#D8CEC2" stroke-width="1"/>
+
+              <!-- Main streets -->
+              <path d="M 0 165 L 600 165" stroke="#F7F3ED" stroke-width="18"/>
+              <path d="M 0 314 L 600 314" stroke="#F7F3ED" stroke-width="14"/>
+              <path d="M 196 0 L 196 480" stroke="#F7F3ED" stroke-width="18"/>
+              <path d="M 390 0 L 390 480" stroke="#F7F3ED" stroke-width="12"/>
+              <!-- Subtle centerlines -->
+              <path d="M 0 165 L 600 165" stroke="#D8CEC2" stroke-width="1" stroke-dasharray="4 6"/>
+              <path d="M 196 0 L 196 480" stroke="#D8CEC2" stroke-width="1" stroke-dasharray="4 6"/>
+
+              <!-- Street labels -->
+              <text x="480" y="169" fill="#5C4B40" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="1.6" text-anchor="middle">STR. C.A. ROSETTI</text>
+              <text x="480" y="244" fill="#5C4B40" font-family="DM Sans, sans-serif" font-size="9.5" letter-spacing="1.4" text-anchor="middle">GRĂDINA ICOANEI</text>
+              <text x="115" y="100" fill="#5C4B40" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle">PIAȚA ROMANĂ</text>
+              <text x="304" y="388" fill="#5C4B40" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle">BD. MAGHERU</text>
+
+              <!-- Location Pin -->
+              <circle class="map-pulse" cx="296" cy="165" r="24" fill="#8C5A3C" fill-opacity="0.16"/>
+              <circle cx="296" cy="165" r="10" fill="#8C5A3C"/>
+              <circle cx="296" cy="165" r="4" fill="#F7F3ED"/>
+
+              <!-- Pin Callout -->
+              <rect x="218" y="108" width="156" height="36" rx="18" fill="#231A15"/>
+              <text x="296" y="130" fill="#F7F3ED" font-family="Playfair Display, serif" font-size="11.5" font-style="italic" text-anchor="middle">Espresso Minimalist</text>
+            </svg>
+            <span class="map-card__hint">
+              <span>Deschide traseul</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer curat -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand-logo brand-logo--lg" href="#top">Espresso <em>Minimalist</em></a>
+          <p class="footer-motto">
+            Cafea de specialitate, ceramică mată și dimineți fără grabă în inima Bucureștiului.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Explorare</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#semnatura">Băuturi Semnătură</a></li>
+            <li><a class="footer-link" href="#poveste">Povestea Noastră</a></li>
+            <li><a class="footer-link" href="#meniu">Meniu Complet</a></li>
+            <li><a class="footer-link" href="#atmosfera">Galerie</a></li>
+            <li><a class="footer-link" href="#locatie">Locație &amp; Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Social &amp; Jurnal</h3>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a class="footer-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
+            <li><a class="footer-link" href="mailto:salut@espressominimalist.ro">Newsletter / Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Espresso Minimalist. Toate drepturile rezervate.</p>
+        <a href="#top" class="btn-top">
+          <span>Înapoi sus</span>
+          <span class="btn-top__arrow" aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Rezervare Masă -->
+  <dialog id="reservation-modal" class="reservation-dialog" aria-labelledby="reservation-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Rezervare</p>
+          <h2 class="dialog-title" id="reservation-title">Rezervă o <em>masă</em></h2>
+        </div>
+        <button type="button" class="btn-icon" id="close-reservation" aria-label="Închide fereastra">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <form id="reservation-form" class="reservation-form" novalidate>
+        <div class="form-field">
+          <label for="res-name">Nume complet</label>
+          <input id="res-name" name="name" type="text" placeholder="Ex. Ana Popescu" required autocomplete="name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="res-guests">Persoane</label>
+            <select id="res-guests" name="guests" required>
+              <option value="1">1 persoană</option>
+              <option value="2" selected>2 persoane</option>
+              <option value="3">3 persoane</option>
+              <option value="4">4 persoane</option>
+              <option value="5-6">5 – 6 persoane</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="res-zone">Zonă preferată</label>
+            <select id="res-zone" name="zone">
+              <option value="Lângă fereastră">Lângă fereastră</option>
+              <option value="Barul de travertin">Barul de travertin</option>
+              <option value="Curtea liniștită">Curtea liniștită</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="res-date">Dată</label>
+            <input id="res-date" name="date" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="res-time">Oră</label>
+            <select id="res-time" name="time" required>
+              <option value="08:30">08:30</option>
+              <option value="09:30" selected>09:30</option>
+              <option value="10:30">10:30</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:30">17:30</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-feedback" id="reservation-feedback" role="status" aria-live="polite" hidden></p>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          <span class="btn__label">Confirmă rezervarea</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Scripts: GSAP + ScrollTrigger + Lenis + Main -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
